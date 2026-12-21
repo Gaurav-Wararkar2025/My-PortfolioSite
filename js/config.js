@@ -19,7 +19,7 @@ window.PORTFOLIO_CONFIG = {
     phone: '+91 87671 67043',
     responseTime: 'Usually replies within 24 hours',
     // Replace assets/profile.jpg with your own photo (or click "Swap Photo" on hover!)
-    photo: 'assets/mypic.jpg',
+    photo: 'assets/mypic.jpeg',
     githubUsername: 'your-github-username',
     githubUrl: 'https://github.com/Gaurav-Wararkar2025',
     linkedinUrl: 'https://www.linkedin.com/in/gaurav-wararkar-a482b1324?utm_source=share_via&utm_content=profile&utm_medium=member_android',
@@ -264,44 +264,6 @@ aboutTabs: {
 └── database/
     └── hostel_management.sql`
 },
-    {
-      id: 'interactive-portfolio',
-      title: 'Editorial Motion Portfolio',
-      category: 'UI & Motion',
-      year: '2026',
-      status: 'Live',
-      featured: true,
-      palette: ['#e5b869', '#d48c59', '#181410'],
-      shortDesc:
-        'This pure HTML/CSS/JS portfolio featuring Canvas particle physics, 3D portrait tilt, Ctrl+K command palette, GitHub API sync, and dark/light modes.',
-      fullDesc:
-        'Engineered strictly with HTML5, CSS3, and Vanilla JavaScript — no frameworks, no bundlers, no runtime libraries. Demonstrates modular CSS tokens, GPU-friendly animations, live GitHub folder integration, and a dedicated contact workflow.',
-      tech: ['HTML5', 'CSS3', 'Vanilla JS', 'Canvas 2D'],
-      folderPath: 'portfolio',
-      folderUrl: 'https://github.com/your-github-username/portfolio/tree/main/portfolio',
-      repoUrl: 'https://github.com/your-github-username/portfolio',
-      demoUrl: '#hero',
-      highlights: [
-        'Animated 3D portrait frame with orbital rings, sheen & live photo preview',
-        'Built-in Ctrl+K command palette for fast keyboard navigation',
-        'Live GitHub username sync panel fetching public repos via REST API',
-        'Dedicated contact.html with floating labels, draft save & FAQ accordion'
-      ],
-      tree: `portfolio/
-├── index.html
-├── contact.html
-├── assets/profile.jpg
-├── css/
-│   ├── styles.css
-│   ├── sections.css
-│   └── animations.css
-└── js/
-    ├── config.js
-    ├── effects.js
-    ├── github.js
-    ├── main.js
-    └── contact.js`
-    },
     
     {
   id: 'digital-notice-board',
@@ -311,6 +273,11 @@ aboutTabs: {
   status: 'Live',
   featured: true,
   palette: ['#6366f1', '#38bdf8', '#111827'],
+
+
+  image: 'assets/DNB.jpeg',
+
+
   shortDesc:
     'A full-stack digital notice board built with Python and Django, featuring role-based authentication, notice management, category filtering, search, likes, pinned announcements, and interactive analytics.',
   fullDesc:
@@ -379,6 +346,71 @@ aboutTabs: {
 ├── requirements.txt
 └── README.md`
 },
+
+{
+  id: 'interactive-portfolio',
+  title: 'Personal Developer Portfolio',
+  category: 'Web Development & UI Design',
+  year: '2026',
+  status: 'Ready to Deploy',
+  featured: true,
+  palette: ['#e5b869', '#d48c59', '#181410'],
+
+  shortDesc:
+    'A modern, responsive personal portfolio built with HTML, CSS, and Vanilla JavaScript to showcase my skills, projects, education, and development journey.',
+
+  fullDesc:
+    'Developed using HTML5, CSS3, and Vanilla JavaScript without frontend frameworks. Features an interactive user interface, animated Canvas particle background, 3D portrait effects, dark/light theme switching, keyboard command palette, GitHub API integration, dedicated contact and resume pages, and responsive layouts.',
+
+  tech: [
+    'HTML5',
+    'CSS3',
+    'Vanilla JavaScript',
+    'Canvas 2D',
+    'Git',
+    'GitHub'
+  ],
+
+  folderPath: 'My-PortfolioSite',
+
+  folderUrl:
+    'https://github.com/Gaurav-Wararkar2025/My-PortfolioSite',
+
+  repoUrl:
+    'https://github.com/Gaurav-Wararkar2025/My-PortfolioSite',
+
+  demoUrl:
+    'https://gaurav-wararkar2025.github.io/My-PortfolioSite/',
+
+  highlights: [
+    'Modern responsive portfolio with dedicated Home, Contact, and Resume pages',
+    'Interactive Canvas particle background and animated 3D portrait effects',
+    'Dark and light theme switching with keyboard shortcut command palette (Ctrl + K)',
+    'GitHub REST API integration to display public repository information',
+    'Dynamic skills, projects, timeline, services, and profile sections',
+    'Dedicated contact page with interactive user interface',
+    'Resume page with print and Save as PDF functionality'
+  ],
+
+  tree: `My-PortfolioSite/
+├── index.html
+├── contact.html
+├── resume.html
+├── README.md
+├── assets/
+│   └── mypic.jpg
+├── css/
+│   ├── styles.css
+│   ├── sections.css
+│   └── animations.css
+└── js/
+    ├── config.js
+    ├── effects.js
+    ├── github.js
+    └── main.js`
+},
+
+
   ],
 
 
