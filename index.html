@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Personal software engineering portfolio built strictly with pure HTML5, CSS3, and Vanilla JavaScript — featuring interactive animations, GitHub project folder links, and a dedicated contact page.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f2cf8a'/%3E%3Cstop offset='100%25' stop-color='%239c6b21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%230b0d12'%3EYN%3C/text%3E%3C/svg%3E">
+  <title>Your Name — Software Engineer & Creative Developer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+
+<body class="is-loading">
+  <!-- Ambient Texture & Glowing Depth Layers -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--gold"></div>
+    <div class="ambient-orb ambient-orb--cyan"></div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="preloader__mark">
+      <span class="preloader__dot"></span>
+      <span data-bind="shortName">YourName</span>
+    </div>
+    <div class="preloader__bar">
+      <div class="preloader__fill" id="preloaderFill"></div>
+    </div>
+    <div class="preloader__meta" id="preloaderPercent">INITIALIZING · 0%</div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a href="#hero" class="brand" aria-label="Home">
+        <span class="brand__monogram" data-bind="monogram">YN</span>
+        <span class="brand__text">
+          <span data-bind="shortName">YourName</span>
+          <span class="brand__sub">Portfolio</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav__links">
+          <li><a href="#hero" class="nav__link is-active">Home</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#timeline" class="nav__link">Journey</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="cmd-trigger" id="cmdOpenBtn" title="Open Command Palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="btn--icon" id="themeToggle" aria-label="Toggle color theme"
+          title="Toggle Light / Dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+        </button>
+
+        <a href="contact.html" class="btn btn--soft btn--sm">Let’s Talk</a>
+
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-drawer__links">
+      <li><a href="#hero" class="mobile-drawer__link">Home <span>01</span></a></li>
+      <li><a href="#about" class="mobile-drawer__link">About <span>02</span></a></li>
+      <li><a href="#skills" class="mobile-drawer__link">Skills <span>03</span></a></li>
+      <li><a href="#projects" class="mobile-drawer__link">GitHub Projects <span>04</span></a></li>
+      <li><a href="#timeline" class="mobile-drawer__link">Journey <span>05</span></a></li>
+      <li><a href="contact.html" class="mobile-drawer__link">Contact Page <span>06</span></a></li>
+    </ul>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn--primary" style="flex:1;">Open Contact Page</a>
+      <a href="#projects" class="btn btn--ghost" style="flex:1;">View GitHub Work</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill line-mask" style="--delay:80ms;">
+            <span style="display:inline-flex; align-items:center; gap:0.55rem;">
+              <span class="status-dot"></span>
+              <span data-bind="availability">Open to Internships & Collaborations</span>
+            </span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="line-mask" style="--delay:160ms;"><span>Crafting <em
+                  class="serif-italic">refined</em></span></span>
+            <span class="line-mask" style="--delay:260ms;"><span>digital work as</span></span>
+            <span class="line-mask" style="--delay:360ms;"><span class="hero-name" data-bind="name">Your
+                Name</span></span>
+          </h1>
+
+          <div class="hero__role">
+            <span class="hero__role-prefix">//</span>
+            <span class="hero__typed" id="heroTyped">Full-Stack Web Developer</span><span class="hero__caret"
+              aria-hidden="true"></span>
+          </div>
+
+          <p class="hero__summary" data-bind="heroSummary">
+            I engineer fast, accessible, and deeply interactive web experiences using clean fundamentals — turning
+            complex ideas into refined software, shipped openly on GitHub.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary magnetic">
+              <span>Explore Projects</span>
+              <svg class="arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="contact.html" class="btn btn--ghost magnetic">
+              <span>Contact Page</span>
+            </a>
+
+
+
+            <a href="resume.html" class="btn btn--ghost magnetic" id="openResumeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Resume</span>
+            </a>
+
+
+
+
+          </div>
+
+          <div class="hero__meta" id="heroMetrics">
+            <!-- Populated by js/main.js from config.js -->
+          </div>
+        </div>
+
+        <!-- Animated Portrait Showcase -->
+        <div class="hero__visual">
+          <div class="portrait-stage" id="portraitStage">
+            <div class="portrait-orbit portrait-orbit--glow" aria-hidden="true"></div>
+            <div class="portrait-orbit portrait-orbit--arc" aria-hidden="true"></div>
+            <div class="portrait-orbit portrait-orbit--outer" aria-hidden="true">
+              <span class="orbit-node orbit-node--a">HTML</span>
+              <span class="orbit-node orbit-node--b">CSS</span>
+              <span class="orbit-node orbit-node--c">JS</span>
+              <span class="orbit-node orbit-node--d">GIT</span>
+            </div>
+
+            <!-- Floating Telemetry Chips -->
+            <div class="floating-chip floating-chip--top" aria-hidden="true">
+              <div class="floating-chip__icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                  </path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="floating-chip__title">GitHub Active</div>
+                <div class="floating-chip__sub">Folder-linked repos</div>
+              </div>
+            </div>
+
+            <div class="floating-chip floating-chip--bottom" aria-hidden="true">
+              <div class="floating-chip__icon floating-chip__icon--cyan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <div class="floating-chip__title">Zero Frameworks</div>
+                <div class="floating-chip__sub">100% Pure Web Tech</div>
+              </div>
+            </div>
+
+            <!-- 3D Tilt Photo Card -->
+            <div class="portrait-card" id="portraitCard">
+              <div class="portrait-frame">
+                <img src="assets/mypic.jpeg" alt="Portrait photo" id="profilePhoto" data-bind-src="photo">
+                <div class="portrait-sheen" aria-hidden="true"></div>
+                <div class="portrait-scanline" aria-hidden="true"></div>
+                <span class="portrait-corner portrait-corner--tl" aria-hidden="true"></span>
+                <span class="portrait-corner portrait-corner--tr" aria-hidden="true"></span>
+                <span class="portrait-corner portrait-corner--bl" aria-hidden="true"></span>
+                <span class="portrait-corner portrait-corner--br" aria-hidden="true"></span>
+
+                <label for="photoUploadInput" class="portrait-swap-btn"
+                  title="Preview your own photo instantly in browser">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>Swap Photo</span>
+                </label>
+                <input type="file" id="photoUploadInput" accept="image/*" class="sr-only">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue__mouse"><span class="scroll-cue__wheel"></span></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         INFINITE MARQUEE RIBBON
+         ==================================================================== -->
+    <div class="marquee-band" aria-label="Core capabilities ticker">
+      <div class="marquee-track" id="marqueeRowOne"></div>
+      <div class="marquee-track marquee-track--reverse" id="marqueeRowTwo"></div>
+    </div>
+
+    <!-- ====================================================================
+         ABOUT SECTION
+         ==================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">01 · About Me</span>
+          <h2 class="section-title">Engineering with <em class="serif-italic">clarity</em>, motion & discipline.</h2>
+          <p class="section-subtitle">
+            I care equally about how software feels in the browser and how cleanly every folder reads on GitHub.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bento" id="statsBento" data-reveal="fade-right">
+            <!-- Stats populated from config.js with animated counters -->
+          </div>
+
+          <div class="spotlight-card about-panel" data-reveal="fade-left">
+            <div class="tabs-bar" role="tablist" aria-label="About tabs">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true"
+                data-tab="background">Background</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false"
+                data-tab="philosophy">Philosophy</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exploring">Currently
+                Exploring</button>
+            </div>
+            <div id="aboutTabContent">
+              <!-- Populated dynamically from config.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SKILLS & INTERACTIVE CANVAS RADAR SECTION
+         ==================================================================== -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="eyebrow">02 · Capabilities</span>
+            <h2 class="section-title">Skills & <em class="serif-italic">technical</em> stack.</h2>
+          </div>
+          <p class="section-subtitle">
+            Built on core web standards, software design fundamentals, and disciplined Git workflows.
+          </p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="spotlight-card radar-card" data-reveal="scale">
+            <div class="radar-canvas-wrap">
+              <canvas id="skillRadarCanvas" width="420" height="420"
+                aria-label="Interactive skill proficiency radar chart"></canvas>
+            </div>
+            <p class="radar-caption">Interactive Canvas 2D Competency Radar · Hover vertices to inspect</p>
+          </div>
+
+          <div data-reveal="fade-left">
+            <div class="filter-pills" id="skillFilters" role="tablist" aria-label="Filter skills by category">
+              <button type="button" class="filter-pill is-active" data-skill-filter="All">All Skills</button>
+              <button type="button" class="filter-pill" data-skill-filter="Frontend">Frontend</button>
+              <button type="button" class="filter-pill" data-skill-filter="Core CS">Core CS</button>
+              <button type="button" class="filter-pill" data-skill-filter="Tools">Tools & Workflow</button>
+            </div>
+            <div class="skills-grid" id="skillsGrid">
+              <!-- Populated dynamically by js/main.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         GITHUB PROJECTS SHOWCASE (WITH DIRECT FOLDER LINKS + LIVE API SYNC)
+         ==================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="eyebrow">03 · GitHub Archive</span>
+            <h2 class="section-title">Featured <em class="serif-italic">projects</em> & folders.</h2>
+          </div>
+          <a href="#" class="btn btn--ghost" id="githubProfileLink" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+              </path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            <span>Open GitHub Profile</span>
+          </a>
+        </div>
+
+        <!-- Optional Live GitHub Sync Panel -->
+        <div class="spotlight-card github-sync-bar" data-reveal>
+          <div class="github-sync-info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <div>
+              <div class="github-sync-title">Live GitHub Folder Sync</div>
+              <div class="github-sync-sub" id="githubSyncStatus">Showing curated showcase · Enter any GitHub username to
+                fetch live repos</div>
+            </div>
+          </div>
+          <form class="github-sync-form" id="githubSyncForm">
+            <input type="text" class="input-pill" id="githubUsernameInput" placeholder="github username"
+              aria-label="GitHub username">
+            <button type="submit" class="btn btn--soft btn--sm" id="githubSyncBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                <path d="M16 16h5v5"></path>
+              </svg>
+              <span>Sync Repos</span>
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="githubResetBtn" hidden>Curated</button>
+          </form>
+        </div>
+
+        <!-- Filter, Search, Sort & Layout Switcher -->
+        <div class="projects-toolbar" data-reveal>
+          <div class="filter-pills" id="projectFilters" style="margin-bottom:0;">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="projects-controls">
+            <input type="search" class="input-pill" id="projectSearch" placeholder="Search projects, tech, folder..."
+              aria-label="Search projects">
+            <select class="select-pill" id="projectSort" aria-label="Sort projects">
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="az">Sort: A – Z</option>
+            </select>
+            <div class="view-toggle" role="group" aria-label="Toggle project layout">
+              <button type="button" class="is-active" data-view="grid" aria-label="Grid view" title="Grid view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </button>
+              <button type="button" data-view="list" aria-label="List view" title="List view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TIMELINE: JOURNEY & MILESTONES
+         ==================================================================== -->
+    <section class="section section--alt" id="timeline">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow">04 · Journey</span>
+          <h2 class="section-title">Education & <em class="serif-italic">milestones</em>.</h2>
+          <p class="section-subtitle">
+            A progressive path from foundational computer science to crafting polished, open-source web experiences.
+          </p>
+        </div>
+
+        <div class="timeline" id="timelineContainer">
+          <div class="timeline__spine" aria-hidden="true">
+            <div class="timeline__spine-fill" id="timelineSpineFill"></div>
+          </div>
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SERVICES / WHAT I BUILD
+         ==================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">05 · Craft & Focus</span>
+          <h2 class="section-title">What I <em class="serif-italic">build</em>.</h2>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TESTIMONIALS CAROUSEL
+         ==================================================================== -->
+    <section class="section section--alt" id="testimonials">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow">06 · Feedback</span>
+          <h2 class="section-title">Words from <em class="serif-italic">collaborators</em>.</h2>
+        </div>
+
+        <div class="spotlight-card testimonial-shell" id="testimonialCarousel" data-reveal="scale">
+          <div class="testimonial-quote-mark" aria-hidden="true">“</div>
+          <div class="testimonial-track" id="testimonialTrack">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="testimonial-controls">
+            <button type="button" class="btn--icon" id="prevTestimonial" aria-label="Previous note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <div class="carousel-dots" id="testimonialDots"></div>
+            <button type="button" class="btn--icon" id="nextTestimonial" aria-label="Next note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CALL TO ACTION BANNER
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner" data-reveal="scale">
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.8rem;">Next Chapter</span>
+            <h2 class="cta-banner__title">Have a project or role in mind?</h2>
+            <p class="cta-banner__desc">
+              Let’s talk about internships, web collaborations, open-source contributions, or feedback on my GitHub
+              archive.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn--primary magnetic">
+              <span>Go to Contact Page</span>
+              <svg class="arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <button type="button" class="btn btn--ghost magnetic" id="copyEmailFooterCta">Copy Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand">
+            <span class="brand__monogram" data-bind="monogram">YN</span>
+            <span class="brand__text">
+              <span data-bind="name">Your Name</span>
+              <span class="brand__sub" data-bind="tagline">Software Engineer</span>
+            </span>
+          </a>
+          <p>
+            Crafted with pure HTML5, CSS3, and Vanilla JavaScript. Fast, accessible, responsive, and designed to
+            showcase real GitHub work cleanly.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Skills & Radar</a></li>
+            <li><a href="#projects">GitHub Projects</a></li>
+            <li><a href="#timeline">Journey</a></li>
+            <li><a href="contact.html">Contact Page</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="#" id="footerGithub" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="#" id="footerLinkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="#" id="footerX" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a></li>
+            <li><button type="button" id="footerCopyEmail">Copy Email</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Local Time</h4>
+          <div class="footer-clock">
+            <div class="footer-clock__label" data-bind="location">India · IST (UTC+5:30)</div>
+            <div class="footer-clock__time" id="footerClock">--:--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> <span data-bind="name">Your Name</span>. Built with HTML, CSS &
+          JavaScript only.</span>
+        <div class="social-row">
+          <span class="tag">Press Ctrl+K for Command Palette</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Circular Back-To-Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg class="progress-ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="progress-ring__circle" id="progressRingCircle" cx="25" cy="25" r="23"></circle>
+    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle"
+    aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="projectModal"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal="projectModal" aria-label="Close project modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Resume Preview & Print Modal -->
+  <div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle"
+    aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="resumeModal"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close no-print" data-close-modal="resumeModal"
+        aria-label="Close resume modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="resume-body" id="resumeModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl + K) -->
+  <div class="modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="cmdModal"></div>
+    <div class="modal__dialog cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" class="cmd-input" id="cmdInput"
+          placeholder="Jump to section, project, theme, or contact page..." autocomplete="off">
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-footer">
+        <span>↑↓ Navigate · Enter Select</span>
+        <span>Esc to Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Pure Vanilla JavaScript Modules -->
+  <script src="js/config.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/github.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

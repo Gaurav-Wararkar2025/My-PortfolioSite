@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Resume of Gaurav Wararkar - Computer Science Engineering Student and Web Developer.">
+  <title>Gaurav Wararkar | Resume</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #11100e;
+      --surface: #1c1a17;
+      --text: #f2eee7;
+      --muted: #a49d91;
+      --accent: #e5b869;
+      --border: rgba(255, 255, 255, 0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .resume-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 35px 25px 70px;
+    }
+
+    /* Navigation */
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 45px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .3s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 17px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .action-btn.primary {
+      background: var(--accent);
+      color: #17130e;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Header */
+
+    .resume-header {
+      padding: 45px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resume-header::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(229, 184, 105, .08);
+      right: -90px;
+      top: -100px;
+      filter: blur(30px);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 6vw, 62px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+    }
+
+    .designation {
+      color: var(--accent);
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-info a:hover {
+      color: var(--accent);
+    }
+
+    /* Sections */
+
+    .section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-number {
+      color: var(--accent);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      letter-spacing: -.3px;
+    }
+
+    .summary {
+      color: #c4beb3;
+      font-size: 15px;
+      max-width: 850px;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .skill-item {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .skill-item h3 {
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .skill-item p {
+      color: #c4beb3;
+      font-size: 13px;
+    }
+
+    /* Projects */
+
+    .project {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 13px;
+      transition: border-color .3s;
+    }
+
+    .project:hover {
+      border-color: rgba(229, 184, 105, .5);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+
+    .project h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+    }
+
+    .project-tag {
+      font-size: 10px;
+      color: var(--accent);
+      border: 1px solid rgba(229, 184, 105, .3);
+      padding: 4px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .project p {
+      color: #b9b2a7;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .project ul {
+      padding-left: 19px;
+      color: #c4beb3;
+      font-size: 13px;
+    }
+
+    .project li {
+      margin: 4px 0;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .tech-tags span {
+      color: var(--muted);
+      background: #29251f;
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 5px;
+    }
+
+    /* Education */
+
+    .education-item {
+      padding-left: 20px;
+      border-left: 2px solid rgba(229, 184, 105, .4);
+      margin-bottom: 24px;
+    }
+
+    .education-item h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .education-item p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .education-item .result {
+      color: var(--accent);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* Certifications */
+
+    .cert-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .cert-card strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 30px;
+    }
+
+    /* Responsive */
+
+    @media(max-width: 600px) {
+      .resume-container {
+        padding: 20px 15px 40px;
+      }
+
+      .resume-header {
+        padding: 28px 22px;
+      }
+
+      .skills-grid,
+      .cert-list {
+        grid-template-columns: 1fr;
+      }
+
+      .project-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar {
+        margin-bottom: 25px;
+      }
+    }
+
+    /* Print / Save PDF */
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #171717 !important;
+        font-size: 10pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .resume-container {
+        max-width: none;
+        padding: 0;
+      }
+
+      .topbar {
+        display: none !important;
+      }
+
+      .resume-header {
+        background: #f4f0e8 !important;
+        color: #171717 !important;
+        padding: 25px;
+        margin-bottom: 12px;
+        border: 1px solid #ddd;
+      }
+
+      .resume-header::after {
+        display: none;
+      }
+
+      .designation,
+      .eyebrow,
+      .section-number,
+      .education-item .result {
+        color: #96651f !important;
+      }
+
+      .contact-info,
+      .summary,
+      .education-item p,
+      .project p,
+      .project ul,
+      .skill-item p {
+        color: #444 !important;
+      }
+
+      .section {
+        padding: 15px 0;
+        border-color: #ddd;
+      }
+
+      .skill-item,
+      .project,
+      .cert-card {
+        background: #fafafa !important;
+        border: 1px solid #ddd !important;
+        break-inside: avoid;
+      }
+
+      .tech-tags span {
+        background: #eee !important;
+        color: #333 !important;
+      }
+
+      .project-tag {
+        color: #79551f !important;
+        border-color: #b9a47c !important;
+      }
+
+      a {
+        color: #222 !important;
+      }
+
+      .footer {
+        color: #777 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="resume-container">
+
+    <!-- Navigation -->
+    <nav class="topbar">
+      <a href="index.html" class="back-link">← Back to Portfolio</a>
+
+      <div class="top-actions">
+        <button class="action-btn" onclick="window.location.href='contact.html'">
+          Contact
+        </button>
+
+        <button class="action-btn primary" onclick="window.print()">
+          Print / Save PDF ↓
+        </button>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="resume-header">
+      <div class="eyebrow">Personal Resume / 2026</div>
+
+      <h1>Gaurav Wararkar</h1>
+
+      <div class="designation">
+        Computer Science Engineering Student | Web Developer
+      </div>
+
+      <div class="contact-info">
+        <a href="tel:+918767167043">☎ +91 8767167043</a>
+
+        <a href="mailto:gauravwararkar2004@gmail.com">
+          ✉ gauravwararkar2004@gmail.com
+        </a>
+
+        <span>📍 Nagpur, Maharashtra, India</span>
+
+        <a href="https://github.com/Gaurav-Wararkar2025" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-number">01 /</span>
+        <h2>Professional Summary</h2>
+      </div>
+
+      <p class="summary">
+        Motivated Computer Science Engineering student pursuing B.Tech
+        at S. B. Jain Institute of Technology, Management and Research,
+        Nagpur, with a strong interest in web development and software
+        engineering. Experienced in building full-stack applications
+        using Python, Flask, Django, MySQL, and modern web technologies.
+        Passionate about developing practical solutions, learning new
+        technologies, and strengthening problem-solving skills through
+        hands-on projects.
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-number">02 /</span>
+        <h2>Core Technical Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-item">
+          <h3>Programming Languages</h3>
+          <p>Python, Java, JavaScript</p>
+        </div>
+
+        <div class="skill-item">
+          <h3>Web Technologies</h3>
+          <p>HTML5, CSS3, Bootstrap 5, JavaScript</p>
+        </div>
+
+        <div class="skill-item">
+          <h3>Backend Development</h3>
+          <p>Python Flask, Django, REST APIs</p>
+        </div>
+
+        <div class="skill-item">
+          <h3>Databases</h3>
+          <p>MySQL, SQLite, Django ORM</p>
+        </div>
+
+        <div class="skill-item">
+          <h3>Tools & Platforms</h3>
+          <p>Git, GitHub, VS Code, MySQL Workbench</p>
+        </div>
+
+        <div class="skill-item">
+          <h3>Computer Science Fundamentals</h3>
+          <p>OOP, DBMS, Data Structures & Algorithms</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-number">03 /</span>
+        <h2>Selected Projects</h2>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <h3>Hostel Management System</h3>
+          <span class="project-tag">Full Stack Development</span>
+        </div>
+
+        <p>
+          Developed a web-based hostel management application to
+          simplify hostel administration and manage residents,
+          hostels, rooms, allocations, and fee records.
+        </p>
+
+        <ul>
+          <li>Implemented resident, hostel, and room management modules.</li>
+          <li>Developed room allocation and checkout with automatic occupancy tracking.</li>
+          <li>Implemented fee tracking, payment status, and due amount calculation.</li>
+          <li>Integrated a read-only Web SQL Workbench for database exploration.</li>
+        </ul>
+
+        <div class="tech-tags">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>MySQL</span>
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <h3>Digital Notice Board System</h3>
+          <span class="project-tag">Full Stack Development</span>
+        </div>
+
+        <p>
+          Built a centralized digital platform for publishing,
+          browsing, searching, and managing institutional notices.
+        </p>
+
+        <ul>
+          <li>Implemented role-based access for Normal Users, Staff, and Administrators.</li>
+          <li>Developed notice creation, editing, deletion, searching, and category filtering.</li>
+          <li>Implemented notice likes, pinned announcements, and view tracking.</li>
+          <li>Created staff analytics dashboard and administrator-controlled user management.</li>
+        </ul>
+
+        <div class="tech-tags">
+          <span>Python</span>
+          <span>Django</span>
+          <span>SQLite</span>
+          <span>Bootstrap 5</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <h3>Posture Detection System</h3>
+          <span class="project-tag">AI / Computer Vision</span>
+        </div>
+
+        <p>
+          Developed a posture detection application using Python
+          and Django to help users identify incorrect sitting posture.
+        </p>
+
+        <ul>
+          <li>Implemented real-time sitting posture detection.</li>
+          <li>Applied computer vision techniques for posture analysis.</li>
+          <li>Designed the application to improve posture awareness.</li>
+        </ul>
+
+        <div class="tech-tags">
+          <span>Python</span>
+          <span>Django</span>
+          <span>Computer Vision</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-number">04 /</span>
+        <h2>Education</h2>
+      </div>
+
+      <div class="education-item">
+        <h3>
+          S. B. Jain Institute of Technology, Management and Research,
+          Nagpur
+        </h3>
+
+        <p>
+          Bachelor of Technology (B.Tech) –
+          Computer Science Engineering
+        </p>
+
+        <p>Currently pursuing 3rd Year</p>
+
+        <p class="result">CGPA: 8.94</p>
+      </div>
+
+      <div class="education-item">
+        <h3>
+          Vidarbha Bahu-uddeshiya Shikshan Sanstha's
+          Tulsiramji Gaikwad-Patil College of Engineering &
+          Technology (Polytechnic)
+        </h3>
+
+        <p>Diploma / Polytechnic Education</p>
+
+        <p class="result">Percentage: 81.03%</p>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-number">05 /</span>
+        <h2>Certifications & Soft Skills</h2>
+      </div>
+
+      <div class="cert-list">
+        <div class="cert-card">
+          <strong>Certification</strong>
+          Certificate of Completion – Python Internship
+        </div>
+
+        <div class="cert-card">
+          <strong>Soft Skills</strong>
+          Problem Solving, Time Management, Adaptability
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Gaurav Wararkar · Computer Science Engineering</p>
+      <p>Designed with HTML, CSS & JavaScript · 2026</p>
+    </footer>
+
+  </main>
+
+</body>
+
+</html>
